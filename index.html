@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compliance Screening — Dashboard & Reports Wireframes</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;background:#f0f2f5;padding:24px;color:#202124}
+.page-wrap{max-width:1100px;margin:0 auto}
+.doc-header{margin-bottom:20px}
+.doc-header h1{font-size:16px;font-weight:600;color:#202124}
+.doc-header p{font-size:12px;color:#5f6368;margin-top:3px}
+
+/* nav toc */
+.toc{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:14px 18px;margin-bottom:24px}
+.toc-title{font-size:11px;font-weight:700;color:#5f6368;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 16px}
+.toc a{font-size:12px;color:#1967d2;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* screen card */
+.screen-block{margin-bottom:36px}
+.screen-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.tag-list{background:#e8f0fe;color:#1967d2}
+.tag-dash{background:#eeedfe;color:#3c3489}
+.tag-export{background:#eaf3de;color:#27500a}
+.screen-title{font-size:15px;font-weight:600;color:#202124;margin-bottom:3px}
+.screen-sub{font-size:11px;color:#5f6368;margin-bottom:12px}
+
+/* shell */
+.shell{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.05);overflow:hidden}
+.shell-bar{background:#1a1f2e;height:42px;display:flex;align-items:center;padding:0 16px;gap:10px}
+.shell-bar-title{color:#fff;font-size:13px;font-weight:500}
+.shell-bar-crumb{color:#94a3b8;font-size:11px;margin-left:6px}
+.shell-bar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.shell-bar-btn{font-size:11px;color:#cbd5e1;border:1px solid #475569;border-radius:4px;padding:3px 10px;display:flex;align-items:center;gap:4px}
+.shell-body{padding:20px}
+
+/* generic table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:#f8f9fa;color:#5f6368;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid #e8eaed;white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid #f1f3f4;color:#3c4043;vertical-align:middle}
+.tbl tr:hover td{background:#fafbfc}
+
+/* filter bar */
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-chip{font-size:11px;color:#3c4043;border:1px solid #dadce0;border-radius:16px;padding:4px 12px;display:flex;align-items:center;gap:5px;background:#fff}
+.filter-chip.active{background:#e8f0fe;border-color:#aecbfa;color:#1967d2}
+.search-box{flex:1;max-width:240px;height:30px;border:1px solid #dadce0;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:12px;color:#9aa0a6;gap:6px}
+.export-btn{margin-left:auto;height:30px;padding:0 14px;border-radius:4px;font-size:12px;font-weight:500;background:#1967d2;color:#fff;display:flex;align-items:center;gap:5px}
+
+/* pills for Yes/No */
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px}
+.pill-yes{background:#fce8e6;color:#c5221f}
+.pill-no{background:#e6f4ea;color:#1e7e34}
+.pill-blank{background:#f1f3f4;color:#80868b}
+.pill-pending{background:#fff8e1;color:#996f00}
+
+/* KPI cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi-card{background:#f8f9fa;border-radius:8px;padding:14px 16px}
+.kpi-label{font-size:11px;color:#5f6368;margin-bottom:6px}
+.kpi-value{font-size:26px;font-weight:600;color:#202124}
+.kpi-value.danger{color:#c5221f}
+.kpi-value.success{color:#1e7e34}
+.kpi-value.warn{color:#996f00}
+.kpi-delta{font-size:10px;margin-top:4px;display:flex;align-items:center;gap:3px}
+.kpi-delta.up{color:#c5221f}
+.kpi-delta.down{color:#1e7e34}
+
+/* chart placeholders */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.chart-box{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:14px 16px}
+.chart-title{font-size:12px;font-weight:600;color:#202124;margin-bottom:12px}
+
+/* donut (css conic) */
+.donut-wrap{display:flex;align-items:center;gap:20px}
+.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(#c5221f 0 18%, #fbbc04 18% 26%, #1e7e34 26% 100%);position:relative;flex-shrink:0}
+.donut::after{content:'';position:absolute;inset:18px;background:#fff;border-radius:50%}
+.donut-legend{display:flex;flex-direction:column;gap:6px;font-size:11px}
+.dl-item{display:flex;align-items:center;gap:6px}
+.dl-dot{width:8px;height:8px;border-radius:50%}
+
+/* bar chart css */
+.bar-chart{display:flex;align-items:flex-end;gap:14px;height:140px;padding-top:10px}
+.bar-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:6px}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;background:#1967d2;display:flex;align-items:flex-start;justify-content:center;padding-top:4px}
+.bar-val{font-size:10px;color:#fff;font-weight:600}
+.bar-label{font-size:10px;color:#5f6368;text-align:center}
+
+/* line chart css (simple svg-free trend) */
+.trend-box svg{width:100%;height:140px}
+
+/* heat map grid */
+.heat-grid{display:grid;grid-template-columns:140px repeat(4,1fr);gap:2px;font-size:11px}
+.heat-head{background:#f8f9fa;padding:8px 10px;font-weight:600;color:#5f6368;text-align:center}
+.heat-rowlabel{background:#f8f9fa;padding:8px 10px;font-weight:500;color:#202124;display:flex;align-items:center}
+.heat-cell{display:flex;align-items:center;justify-content:center;padding:8px;font-weight:600;border-radius:2px}
+
+/* delta report row */
+.delta-flag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#fce8e6;color:#c5221f}
+.delta-ok{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:#e6f4ea;color:#1e7e34}
+
+/* legend block at bottom */
+.note-block{background:#fff8e1;border:1px solid #ffcc02;border-radius:6px;padding:10px 14px;font-size:11px;color:#5f3b00;margin-top:14px}
+.note-block strong{color:#5f3b00}
+
+svg.ic{width:13px;height:13px}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="doc-header">
+    <h1>Compliance Screening — Dashboard &amp; Report Wireframes</h1>
+    <p>CIM Procurement Portal · Vendor Onboarding · CR-VO-001 · Yashuss Information Technology · June 2026 · 9 screens (duplicates excluded)</p>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <div class="toc-grid">
+      <a href="#s1">RPT-CS-001 · Compliance Screening Status Report</a>
+      <a href="#s2">RPT-CS-002 · Adverse Findings Register</a>
+      <a href="#s3">RPT-CS-004 · PEP Register</a>
+      <a href="#s4">DASH-CS-001 · Summary Dashboard</a>
+      <a href="#s5">DASH-CS-003 · Screening Completion Trend</a>
+      <a href="#s6">DASH-CS-004 · Vendor Risk Heat Map</a>
+      <a href="#s7">DASH-CS-005 · Approved Vendors with Findings</a>
+      <a href="#s8">RPT-CS-007 · Compliance Screening Audit Export</a>
+      <a href="#s9">RPT-CS-009 · Re-KYC Screening Delta Report</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 1. STATUS REPORT ══════════════════ -->
+  <div class="screen-block" id="s1">
+    <span class="screen-tag tag-list">RPT-CS-001 · List view</span>
+    <div class="screen-title">Compliance screening status report</div>
+    <div class="screen-sub">All vendors with their 4 check outcomes. Master list — "Incomplete" filter chip absorbs RPT-CS-003. Access: Reviewer 1, Reviewer 2, Finance Admin.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Screening Status</span>
+        <div class="shell-bar-right">
+          <span class="shell-bar-btn"><svg class="ic" fill="none" stroke="#cbd5e1" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Export</span>
+        </div>
+      </div>
+      <div class="shell-body">
+        <div class="filter-bar">
+          <div class="filter-chip active">All vendors (118)</div>
+          <div class="filter-chip">Any check = Yes (14)</div>
+          <div class="filter-chip">Incomplete (6)</div>
+          <div class="filter-chip">All clear (98)</div>
+          <div class="search-box"><svg class="ic" fill="none" stroke="#9aa0a6" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Search vendor…</div>
+        </div>
+        <table class="tbl">
+          <tr><th>Vendor Name</th><th>BRN</th><th>Google Search</th><th>Supreme Court</th><th>Blacklist</th><th>PEP</th><th>Evidence</th><th>Vendor Status</th><th>Screened By</th><th>Date</th></tr>
+          <tr><td>Acme Supplies Ltd</td><td>C123456</td><td><span class="pill pill-yes">Yes</span></td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-blank">—</span></td><td><span class="pill pill-blank">—</span></td><td><i class="ti" style="font-style:normal">⚠ Missing</i></td><td>Pending KYC</td><td>R. Sookun</td><td>12 Jun 26</td></tr>
+          <tr><td>Beacon Traders Co</td><td>C129873</td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td>2 files</td><td>Approved</td><td>S. Naidoo</td><td>10 Jun 26</td></tr>
+          <tr><td>Crest Logistics Mtius</td><td>C145221</td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-yes">Yes</span></td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td>1 file</td><td>KYC Under Review</td><td>R. Sookun</td><td>09 Jun 26</td></tr>
+          <tr><td>Dynasty Hardware Ltd</td><td>—</td><td><span class="pill pill-blank">—</span></td><td><span class="pill pill-blank">—</span></td><td><span class="pill pill-blank">—</span></td><td><span class="pill pill-blank">—</span></td><td>—</td><td>Unregistered</td><td>P. Jugun</td><td>08 Jun 26</td></tr>
+          <tr><td>Elite Catering Services</td><td>C167890</td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-yes">Yes</span></td><td>3 files</td><td>Approved</td><td>S. Naidoo</td><td>05 Jun 26</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 2. ADVERSE FINDINGS REGISTER ══════════════════ -->
+  <div class="screen-block" id="s2">
+    <span class="screen-tag tag-list">RPT-CS-002 · List view</span>
+    <div class="screen-title">Adverse findings register</div>
+    <div class="screen-sub">Vendors with at least one check = Yes. Filter chips replace separate Blacklist and Supreme Court registers (RPT-CS-005, RPT-CS-006 absorbed here).</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Adverse Findings</span>
+        <div class="shell-bar-right"><span class="shell-bar-btn"><svg class="ic" fill="none" stroke="#cbd5e1" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Export</span></div>
+      </div>
+      <div class="shell-body">
+        <div class="filter-bar">
+          <div class="filter-chip active">All findings (14)</div>
+          <div class="filter-chip">Google Search (6)</div>
+          <div class="filter-chip">Supreme Court (3)</div>
+          <div class="filter-chip">Blacklist (2)</div>
+          <div class="filter-chip">PEP (4)</div>
+          <div class="search-box"><svg class="ic" fill="none" stroke="#9aa0a6" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Search vendor…</div>
+        </div>
+        <table class="tbl">
+          <tr><th>Vendor Name</th><th>Check Flagged</th><th>Remarks</th><th>Evidence</th><th>Vendor Status</th><th>PR Requestor</th><th>Date Flagged</th></tr>
+          <tr><td>Acme Supplies Ltd</td><td><span class="pill pill-yes">Google Search</span></td><td>Adverse media re: 2024 supplier dispute…</td><td>2 files</td><td>Pending KYC</td><td>P. Jugun</td><td>12 Jun 26</td></tr>
+          <tr><td>Crest Logistics Mtius</td><td><span class="pill pill-yes">Supreme Court</span></td><td>Civil case CN 2023/441 — ongoing</td><td>1 file</td><td>KYC Under Review</td><td>P. Jugun</td><td>09 Jun 26</td></tr>
+          <tr><td>Elite Catering Services</td><td><span class="pill pill-yes">PEP</span></td><td>Director is spouse of public official</td><td>3 files</td><td>Approved</td><td>R. Sookun</td><td>05 Jun 26</td></tr>
+          <tr><td>Falcon Imports Ltd</td><td><span class="pill pill-yes">External Blacklist</span></td><td>Listed on OFAC sanctions screen 2025</td><td>No file</td><td>Returned</td><td>S. Naidoo</td><td>02 Jun 26</td></tr>
+        </table>
+        <div class="note-block"><strong>Note:</strong> rows with no evidence uploaded despite a Yes finding should be cross-checked against RPT-CS-012 (Missing Evidence Report — Tier 4, pending CR decision).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 3. PEP REGISTER ══════════════════ -->
+  <div class="screen-block" id="s3">
+    <span class="screen-tag tag-list">RPT-CS-004 · List view</span>
+    <div class="screen-title">PEP register</div>
+    <div class="screen-sub">Dedicated regulatory register — Politically Exposed Person findings only. Kept separate from the general Adverse Findings Register due to distinct regulatory extract requirements.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; PEP Register</span>
+        <div class="shell-bar-right"><span class="shell-bar-btn"><svg class="ic" fill="none" stroke="#cbd5e1" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Export for regulator</span></div>
+      </div>
+      <div class="shell-body">
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+          <div class="kpi-card"><div class="kpi-label">Total PEP flags</div><div class="kpi-value danger">4</div></div>
+          <div class="kpi-card"><div class="kpi-label">Approved despite flag</div><div class="kpi-value warn">2</div></div>
+          <div class="kpi-card"><div class="kpi-label">Pending review</div><div class="kpi-value">2</div></div>
+        </div>
+        <table class="tbl">
+          <tr><th>Vendor Name</th><th>BRN</th><th>PEP Remarks</th><th>Evidence</th><th>Vendor Status</th><th>Reviewed By</th><th>Date</th></tr>
+          <tr><td>Elite Catering Services</td><td>C167890</td><td>Director is spouse of public official</td><td>3 files</td><td><span class="pill pill-yes" style="background:#e6f4ea;color:#1e7e34">Approved</span></td><td>S. Naidoo</td><td>05 Jun 26</td></tr>
+          <tr><td>Granite Consulting Mtius</td><td>C178342</td><td>Board member previously held ministerial post</td><td>1 file</td><td><span class="pill pill-pending">Pending KYC</span></td><td>—</td><td>15 Jun 26</td></tr>
+          <tr><td>Horizon Freight Ltd</td><td>C189210</td><td>Shareholder linked to state-owned entity</td><td>2 files</td><td><span class="pill pill-yes" style="background:#e6f4ea;color:#1e7e34">Approved</span></td><td>P. Jugun</td><td>20 May 26</td></tr>
+          <tr><td>Ivory Print Solutions</td><td>C193487</td><td>Local councillor on advisory board</td><td>No file</td><td><span class="pill pill-pending">KYC Under Review</span></td><td>R. Sookun</td><td>22 Jun 26</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 4. SUMMARY DASHBOARD ══════════════════ -->
+  <div class="screen-block" id="s4">
+    <span class="screen-tag tag-dash">DASH-CS-001 · Dashboard</span>
+    <div class="screen-title">Compliance screening summary dashboard</div>
+    <div class="screen-sub">KPI cards + donut + bar chart combined into one page (merges DASH-CS-001 and DASH-CS-002 from the original 16-item list).</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Dashboard</span>
+      </div>
+      <div class="shell-body">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Vendors screened</div><div class="kpi-value">112</div><div class="kpi-delta up"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg> +8 this month</div></div>
+          <div class="kpi-card"><div class="kpi-label">≥1 adverse finding</div><div class="kpi-value danger">14</div><div class="kpi-delta up">12.5% of total</div></div>
+          <div class="kpi-card"><div class="kpi-label">All checks clear</div><div class="kpi-value success">98</div><div class="kpi-delta down">87.5% of total</div></div>
+          <div class="kpi-card"><div class="kpi-label">Incomplete screening</div><div class="kpi-value warn">6</div><div class="kpi-delta up">Needs follow-up</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-box">
+            <div class="chart-title">Outcome breakdown — all checks</div>
+            <div class="donut-wrap">
+              <div class="donut"></div>
+              <div class="donut-legend">
+                <div class="dl-item"><span class="dl-dot" style="background:#c5221f"></span>Yes — adverse (18%)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#fbbc04"></span>Incomplete (8%)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#1e7e34"></span>No — clear (74%)</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Yes findings by check type</div>
+            <div class="bar-chart">
+              <div class="bar-col"><div class="bar-fill" style="height:90px"><span class="bar-val">6</span></div><div class="bar-label">Google<br>Search</div></div>
+              <div class="bar-col"><div class="bar-fill" style="height:55px"><span class="bar-val">3</span></div><div class="bar-label">Supreme<br>Court</div></div>
+              <div class="bar-col"><div class="bar-fill" style="height:40px"><span class="bar-val">2</span></div><div class="bar-label">Blacklist</div></div>
+              <div class="bar-col"><div class="bar-fill" style="height:70px"><span class="bar-val">4</span></div><div class="bar-label">PEP</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 5. COMPLETION TREND ══════════════════ -->
+  <div class="screen-block" id="s5">
+    <span class="screen-tag tag-dash">DASH-CS-003 · Trend chart</span>
+    <div class="screen-title">Screening completion rate over time</div>
+    <div class="screen-sub">Monthly trend of % new vendors with all 4 checks completed. Tracks PR Requestor compliance discipline.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Completion Trend</span>
+      </div>
+      <div class="shell-body">
+        <div class="chart-box trend-box">
+          <div class="chart-title">% vendors with complete screening, by month</div>
+          <svg viewBox="0 0 600 140" preserveAspectRatio="none">
+            <line x1="0" y1="20" x2="600" y2="20" stroke="#f1f3f4" stroke-width="1"/>
+            <line x1="0" y1="60" x2="600" y2="60" stroke="#f1f3f4" stroke-width="1"/>
+            <line x1="0" y1="100" x2="600" y2="100" stroke="#f1f3f4" stroke-width="1"/>
+            <polyline points="20,90 120,75 220,60 320,45 420,35 520,25" fill="none" stroke="#1967d2" stroke-width="2.5"/>
+            <circle cx="20" cy="90" r="4" fill="#1967d2"/><circle cx="120" cy="75" r="4" fill="#1967d2"/>
+            <circle cx="220" cy="60" r="4" fill="#1967d2"/><circle cx="320" cy="45" r="4" fill="#1967d2"/>
+            <circle cx="420" cy="35" r="4" fill="#1967d2"/><circle cx="520" cy="25" r="4" fill="#1967d2"/>
+            <text x="20" y="130" font-size="10" fill="#5f6368" text-anchor="middle">Jan</text>
+            <text x="120" y="130" font-size="10" fill="#5f6368" text-anchor="middle">Feb</text>
+            <text x="220" y="130" font-size="10" fill="#5f6368" text-anchor="middle">Mar</text>
+            <text x="320" y="130" font-size="10" fill="#5f6368" text-anchor="middle">Apr</text>
+            <text x="420" y="130" font-size="10" fill="#5f6368" text-anchor="middle">May</text>
+            <text x="520" y="130" font-size="10" fill="#5f6368" text-anchor="middle">Jun</text>
+          </svg>
+        </div>
+        <div class="note-block" style="margin-top:14px"><strong>Reading:</strong> completion rate climbing from 68% (Jan) to 94% (Jun) — CR-VO-001 mandatory validation enforced from March onward, visible as the inflection point.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 6. RISK HEAT MAP ══════════════════ -->
+  <div class="screen-block" id="s6">
+    <span class="screen-tag tag-dash">DASH-CS-004 · Heat map</span>
+    <div class="screen-title">Vendor risk heat map</div>
+    <div class="screen-sub">Vendor Type × adverse finding count. Identifies which categories generate the most compliance flags.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Risk Heat Map</span>
+      </div>
+      <div class="shell-body">
+        <div class="heat-grid">
+          <div class="heat-head"></div>
+          <div class="heat-head">Google Search</div>
+          <div class="heat-head">Supreme Court</div>
+          <div class="heat-head">Blacklist</div>
+          <div class="heat-head">PEP</div>
+
+          <div class="heat-rowlabel">Company</div>
+          <div class="heat-cell" style="background:#fce8e6;color:#c5221f">4</div>
+          <div class="heat-cell" style="background:#fff3e0;color:#996f00">2</div>
+          <div class="heat-cell" style="background:#fce8e6;color:#c5221f">2</div>
+          <div class="heat-cell" style="background:#fff3e0;color:#996f00">3</div>
+
+          <div class="heat-rowlabel">Individual</div>
+          <div class="heat-cell" style="background:#e6f4ea;color:#1e7e34">1</div>
+          <div class="heat-cell" style="background:#e6f4ea;color:#1e7e34">1</div>
+          <div class="heat-cell" style="background:#f1f3f4;color:#80868b">0</div>
+          <div class="heat-cell" style="background:#e6f4ea;color:#1e7e34">1</div>
+
+          <div class="heat-rowlabel">Adhoc</div>
+          <div class="heat-cell" style="background:#fff3e0;color:#996f00">1</div>
+          <div class="heat-cell" style="background:#f1f3f4;color:#80868b">0</div>
+          <div class="heat-cell" style="background:#f1f3f4;color:#80868b">0</div>
+          <div class="heat-cell" style="background:#f1f3f4;color:#80868b">0</div>
+        </div>
+        <div class="note-block" style="margin-top:14px"><strong>Reading:</strong> Company-type vendors generate the highest concentration of flags across all 4 checks — particularly Google Search and PEP. Suggests heightened scrutiny on corporate vendor onboarding.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 7. APPROVED WITH FINDINGS ══════════════════ -->
+  <div class="screen-block" id="s7">
+    <span class="screen-tag tag-dash">DASH-CS-005 · Governance dashboard</span>
+    <div class="screen-title">Approved vendors with adverse findings</div>
+    <div class="screen-sub">Board-level governance view: vendors approved despite at least one Yes finding. Drilldown list below the KPI.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Governance Review</span>
+      </div>
+      <div class="shell-body">
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+          <div class="kpi-card" style="background:#fce8e6"><div class="kpi-label" style="color:#791f1f">Approved with findings</div><div class="kpi-value danger">6</div></div>
+          <div class="kpi-card"><div class="kpi-label">% of all approved vendors</div><div class="kpi-value">5.4%</div></div>
+          <div class="kpi-card"><div class="kpi-label">With full evidence on file</div><div class="kpi-value success">5 of 6</div></div>
+        </div>
+        <table class="tbl">
+          <tr><th>Vendor Name</th><th>Check(s) Flagged</th><th>Approved By</th><th>Approval Date</th><th>Evidence on File</th><th>Board Reviewed</th></tr>
+          <tr><td>Elite Catering Services</td><td><span class="pill pill-yes">PEP</span></td><td>Finance Admin (M. Ah-Yu)</td><td>05 Jun 26</td><td>Yes — 3 files</td><td><span class="delta-ok">Reviewed</span></td></tr>
+          <tr><td>Horizon Freight Ltd</td><td><span class="pill pill-yes">PEP</span></td><td>Finance Admin (M. Ah-Yu)</td><td>20 May 26</td><td>Yes — 2 files</td><td><span class="delta-ok">Reviewed</span></td></tr>
+          <tr><td>Beacon Traders Co</td><td><span class="pill pill-yes">Google Search</span></td><td>Finance Admin (M. Ah-Yu)</td><td>10 Jun 26</td><td>Yes — 1 file</td><td><span class="delta-flag">Pending</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 8. AUDIT EXPORT ══════════════════ -->
+  <div class="screen-block" id="s8">
+    <span class="screen-tag tag-export">RPT-CS-007 · Export report</span>
+    <div class="screen-title">Compliance screening audit export</div>
+    <div class="screen-sub">Extension of existing Vendor Export Report (RPT-001) with 4 new screening columns appended. Bank details remain excluded.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Reports &gt; Vendor Export (extended)</span>
+        <div class="shell-bar-right"><span class="shell-bar-btn"><svg class="ic" fill="none" stroke="#cbd5e1" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Download CSV</span></div>
+      </div>
+      <div class="shell-body">
+        <table class="tbl">
+          <tr>
+            <th>Vendor Code</th><th>Vendor Name</th><th>BRN</th><th>Vendor Status</th>
+            <th style="background:#e8f0fe">Google Search</th><th style="background:#e8f0fe">Supreme Court</th><th style="background:#e8f0fe">Blacklist</th><th style="background:#e8f0fe">PEP</th>
+            <th style="background:#e8f0fe">Evidence Count</th>
+          </tr>
+          <tr><td>V-0231</td><td>Acme Supplies Ltd</td><td>C123456</td><td>Pending KYC</td><td style="background:#fafbfe"><span class="pill pill-yes">Yes</span></td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe"><span class="pill pill-blank">—</span></td><td style="background:#fafbfe"><span class="pill pill-blank">—</span></td><td style="background:#fafbfe">2</td></tr>
+          <tr><td>V-0198</td><td>Beacon Traders Co</td><td>C129873</td><td>Approved</td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe">2</td></tr>
+          <tr><td>V-0254</td><td>Crest Logistics Mtius</td><td>C145221</td><td>KYC Under Review</td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe"><span class="pill pill-yes">Yes</span></td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe"><span class="pill pill-no">No</span></td><td style="background:#fafbfe">1</td></tr>
+        </table>
+        <div class="note-block"><strong>Columns appended to RPT-001:</strong> Google Search, Supreme Court, Blacklist, PEP (Yes/No), Evidence Count. Remarks text excluded from export by default — available via a separate "include remarks" toggle (pending business confirmation, Open Question 4).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 9. RE-KYC DELTA ══════════════════ -->
+  <div class="screen-block" id="s9">
+    <span class="screen-tag tag-export">RPT-CS-009 · Comparison report</span>
+    <div class="screen-title">Re-KYC screening delta report</div>
+    <div class="screen-sub">Compares current screening cycle against the previous one for vendors who went through Re-KYC. Flags any check that changed from No to Yes — a high-risk signal.</div>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="shell-bar-title">CIM - Procurement Portal</span>
+        <span class="shell-bar-crumb">Compliance &gt; Re-KYC Delta</span>
+      </div>
+      <div class="shell-body">
+        <table class="tbl">
+          <tr><th>Vendor Name</th><th>Check</th><th>Previous Cycle</th><th>Current Cycle</th><th>Change</th><th>Re-KYC Date</th></tr>
+          <tr><td>Beacon Traders Co</td><td>Google Search</td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-yes">Yes</span></td><td><span class="delta-flag">⚠ New finding</span></td><td>14 Jun 26</td></tr>
+          <tr><td>Crest Logistics Mtius</td><td>Supreme Court</td><td><span class="pill pill-yes">Yes</span></td><td><span class="pill pill-yes">Yes</span></td><td><span class="delta-flag">Unresolved</span></td><td>09 Jun 26</td></tr>
+          <tr><td>Granite Consulting Mtius</td><td>PEP</td><td><span class="pill pill-yes">Yes</span></td><td><span class="pill pill-no">No</span></td><td><span class="delta-ok">Resolved</span></td><td>15 Jun 26</td></tr>
+          <tr><td>Dynasty Hardware Ltd</td><td>All 4 checks</td><td><span class="pill pill-no">No</span></td><td><span class="pill pill-no">No</span></td><td><span class="delta-ok">No change</span></td><td>08 Jun 26</td></tr>
+        </table>
+        <div class="note-block"><strong>Priority review:</strong> rows marked "New finding" (No → Yes) require immediate Compliance attention — the vendor was previously clear and is now flagged. Requires linkage to Vendor_Name_Audit_History for comparison logic.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
